@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: fic-portal
+    env: docker
+    plan: free # Can be updated based on Render pricing tier
+    envVars:
+      - key: DB_URL
+        value: "jdbc:mysql://<your-external-mysql-host>:3306/fic_portal?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+      - key: DB_USERNAME
+        value: "your-database-username"
+      - key: DB_PASSWORD
+        value: "your-database-password"
