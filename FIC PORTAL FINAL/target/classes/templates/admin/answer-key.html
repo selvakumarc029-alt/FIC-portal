@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Answer Keys')}"></head>
+<body><div th:replace="~{fragments/layout :: nav}"></div><div class="app-shell"><div th:replace="~{fragments/layout :: adminSidebar}"></div>
+<main class="app-main"><div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"><div><p class="eyebrow">Admin Reference</p><h1>Answer Keys</h1></div>
+<div class="dropdown"><button class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" type="button" th:text="${category}">Topic</button><ul class="dropdown-menu dropdown-menu-end quiz-topic-menu"><li th:each="topic : ${categories}"><a class="dropdown-item" th:href="@{/admin/answer-key(category=${topic})}" th:text="${topic}"></a></li></ul></div></div>
+<div class="table-responsive card-form"><table class="table align-middle"><thead><tr><th>#</th><th>Question</th><th>Options</th><th>Correct Answer</th></tr></thead><tbody>
+<tr th:each="q, iter : ${questions}"><td th:text="${iter.count}"></td><td th:text="${q.question}"></td><td class="small"><div th:text="'A. '+${q.optionA}"></div><div th:text="'B. '+${q.optionB}"></div><div th:text="'C. '+${q.optionC}"></div><div th:text="'D. '+${q.optionD}"></div></td><td><span class="badge bg-success" th:text="${q.correctAnswer}"></span></td></tr>
+</tbody></table></div></main></div><script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script><script th:src="@{/js/app.js}"></script></body></html>
